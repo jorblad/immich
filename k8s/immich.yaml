@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: oci://ghcr.io/immich-app/immich-charts/immich
     chart: immich
-    targetRevision: 0.13.4
+    targetRevision: 0.14.0
     helm:
       values: |
         controllers:
@@ -131,6 +131,11 @@ spec:
                         topologyKey: "kubernetes.io/hostname"
 
           persistence:
+            cache:
+              enabled: true
+              type: persistentVolumeClaim
+              size: 5Gi
+              accessMode: ReadWriteMany
             lightroom:
               enabled: true
               mountPath: /mnt/lightroom
